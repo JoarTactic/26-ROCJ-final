@@ -1,0 +1,11 @@
+#!/bin/sh
+case "$1" in
+    start)
+        mkdir -p /home/pi/roms /home/pi/.mednafen /mnt/usb /tmp/console_ipc
+        chown -R pi:pi /home/pi /tmp/console_ipc
+        chmod 775 /tmp/console_ipc
+        chown pi:tty /dev/tty1 2>/dev/null
+        chmod 660 /dev/tty1 2>/dev/null
+        ;;
+esac
+exit 0

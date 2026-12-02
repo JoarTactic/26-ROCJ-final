@@ -1,0 +1,8 @@
+#!/bin/sh
+case "$1" in
+    start)
+        [ -x /home/pi/start.sh ] || exit 0
+        setsid sh -c 'exec su - pi -c /home/pi/start.sh </dev/tty1 >/dev/tty1 2>&1' &
+        ;;
+esac
+exit 0

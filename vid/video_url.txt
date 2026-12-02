@@ -1,0 +1,9 @@
+Demonstration Video (YouTube)
+=============================
+
+URL: https://youtu.be/RzBgtK28cUE
+
+Project: Retro Video Game Console with Mednafen on a Custom Embedded Linux Distribution
+Course: Fundamentals of Embedded Systems — Facultad de Ingeniería, UNAM
+Author: Romero Cervantes Jorge Arturo
+Format: Public & listed on YouTube, >= 720p with audio.

@@ -1,0 +1,22 @@
+#!/bin/sh
+case "$1" in
+    start)
+        # Espera breve (max 3s) a que DRM/vc4 quede listo tras eudev
+        i=0
+        while [ ! -e /dev/dri/card0 ] && [ $i -lt 30 ]; do
+            sleep 0.1
+            i=$((i + 1))
+        done
+
+        # Ajusta volumen al 90% si existe mezclador ALSA
+        amixer sset PCM 90% unmute >/dev/null 2>&1
+        amixer sset Master 90% unmute >/dev/null 2>&1
+
+        if [ -f /opt/console/oiia.mp4 ]; then
+            export SDL_VIDEODRIVER=kmsdrm
+            export SDL_AUDIODRIVER=alsa
+            ffplay -fs -autoexit -loglevel quiet /opt/console/oiia.mp4 >/dev/null 2>&1
+        fi
+        ;;
+esac
+exit 0

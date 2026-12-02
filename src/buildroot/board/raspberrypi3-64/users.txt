@@ -1,0 +1,2 @@
+# username uid group gid password home shell groups comments
+pi -1 pi -1 =raspberry /home/pi /bin/sh video,audio,input,render

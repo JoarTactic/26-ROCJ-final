@@ -1,0 +1,12 @@
+# Ignorar siempre el control RP2040 (MicroPython 2e8a:0005)
+ATTRS{idVendor}=="2e8a", GOTO="rom_importer_end"
+
+# Memorias USB particionadas (ej. /dev/sda1)
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{DEVTYPE}=="partition", \
+  RUN+="/bin/sh -c '/opt/console/usb-importer.sh /dev/%k >/dev/null 2>&1 &'"
+
+# Memorias USB formateadas sin tabla de particiones (ej. /dev/sda directo)
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{DEVTYPE}=="disk", ENV{ID_FS_USAGE}=="filesystem", \
+  RUN+="/bin/sh -c '/opt/console/usb-importer.sh /dev/%k >/dev/null 2>&1 &'"
+
+LABEL="rom_importer_end"
